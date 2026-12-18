@@ -1,0 +1,135 @@
+//680610786 Yuenyong Rungrueang
+import java.time.Year;
+
+public class Patient {
+    private int id;
+    private String name;
+    private int birthYear;
+    private double height;      // in centimeters
+    private double weight;      // in kilograms
+    private String bloodGroup;
+    private String phoneNumber;
+
+    // Full constructor: validates every field
+    public Patient(int id, String name, int birthYear, double height, double weight,
+                   String bloodGroup, String phoneNumber) {
+        int currentYear = Year.now().getValue();
+
+        // id must be a positive number, otherwise use 0
+        if (id > 0) {
+            this.id = id;
+        } else {
+            this.id = 0;
+        }
+
+        // name must not be null or empty, otherwise use "Unknown"
+        if (name != null && !name.isBlank()) {
+            this.name = name;
+        } else {
+            this.name = "Unknown";
+        }
+
+        // birthYear must be between 1900 and the current year, otherwise use 0 (unknown)
+        if (birthYear >= 1900 && birthYear <= currentYear) {
+            this.birthYear = birthYear;
+        } else {
+            this.birthYear = 0;
+        }
+
+        // height must be between 30 and 300 cm, otherwise use 0.0 (unknown)
+        if (height >= 30.0 && height <= 300.0) {
+            this.height = height;
+        } else {
+            this.height = 0.0;
+        }
+
+        // weight must be between 0.5 and 500 kg, otherwise use 0.0 (unknown)
+        if (weight >= 0.5 && weight <= 500.0) {
+            this.weight = weight;
+        } else {
+            this.weight = 0.0;
+        }
+
+        // bloodGroup must be A, B, AB or O (optionally followed by + or -), otherwise use "Unknown"
+        if (bloodGroup != null && bloodGroup.trim().toUpperCase().matches("(A|B|AB|O)[+-]?")) {
+            this.bloodGroup = bloodGroup.trim().toUpperCase();
+        } else {
+            this.bloodGroup = "Unknown";
+        }
+
+        // phoneNumber must not be null or empty, otherwise use "Unknown"
+        if (phoneNumber != null && !phoneNumber.isBlank()) {
+            this.phoneNumber = phoneNumber.trim();
+        } else {
+            this.phoneNumber = "Unknown";
+        }
+    }
+
+    // Original 5-argument constructor: chains to the full constructor
+    // with unknown blood group and phone number
+    public Patient(int id, String name, int birthYear, double height, double weight) {
+        this(id, name, birthYear, height, weight, "Unknown", "Unknown");
+    }
+
+    // No-argument constructor: chains to the full constructor with all default values
+    public Patient() {
+        this(0, "Unknown", 0, 0.0, 0.0, "Unknown", "Unknown");
+    }
+
+    public int getId() {
+        return this.id;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public int getBirthYear() {
+        return this.birthYear;
+    }
+
+    public double getHeight() {
+        return this.height;
+    }
+
+    public double getWeight() {
+        return this.weight;
+    }
+
+    public String getBloodGroup() {
+        return this.bloodGroup;
+    }
+
+    public String getPhoneNumber() {
+        return this.phoneNumber;
+    }
+
+    // Returns the age in years.
+    // Returns -1 if currentYear is less than birthYear or if birthYear is unknown (0).
+    public int getAge(int currentYear) {
+        if (this.birthYear == 0 || currentYear < this.birthYear) {
+            return -1;
+        }
+        return currentYear - this.birthYear;
+    }
+
+    // Returns BMI = weight (kg) / (height (m))^2
+    // Returns 0.0 if height or weight is unknown (0.0)
+    public double getBMI() {
+        if (this.height == 0.0 || this.weight == 0.0) {
+            return 0.0;
+        }
+        double heightInMeters = this.height / 100.0;
+        return this.weight / (heightInMeters * heightInMeters);
+    }
+
+    // Returns the patient's details as a String
+    public String getDetails(int currentYear) {
+        return "Patient Name: " + this.name + "\n" +
+               "Patient Age: " + getAge(currentYear) + "\n" +
+               "Patient Height (cm): " + this.height + "\n" +
+               "Patient Weight (kg): " + this.weight + "\n" +
+               "Patient Blood Group: " + this.bloodGroup + "\n" +
+               "Patient Phone Number: " + this.phoneNumber;
+    }
+}

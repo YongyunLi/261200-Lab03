@@ -1,0 +1,23 @@
+//680610786 Yuenyong Rungrueang
+public class Lab03 {
+    public static void main(String[] args) {
+        int currentYear = 2026;
+
+        // Patient with valid data
+        Patient patient = new Patient(1001, "John Doe", 1978, 175.5, 78.0, "A", "123-456-7890");
+        System.out.println(patient.getDetails(currentYear));
+        System.out.printf("Patient BMI: %.2f%n", patient.getBMI());
+        System.out.println();
+
+        // Patient with invalid data (falls back to default values)
+        Patient invalidPatient = new Patient(-5, "", 1800, 10.0, 0.0, "X", "");
+        System.out.println(invalidPatient.getDetails(currentYear));
+        System.out.printf("Patient BMI: %.2f%n", invalidPatient.getBMI());
+        System.out.println();
+
+        // Patient created with the no-argument constructor
+        Patient defaultPatient = new Patient();
+        System.out.println(defaultPatient.getDetails(currentYear));
+        System.out.printf("Patient BMI: %.2f%n", defaultPatient.getBMI());
+    }
+}
